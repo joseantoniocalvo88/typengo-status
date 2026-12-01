@@ -27,3 +27,7 @@ El cron, las rutas y el binding D1 se aplican desde la configuración de Wrangle
 4. La prueba de notificaciones se dispara manualmente con `source=notification-test`. Falla a propósito y omite colector y despliegue. Confirmar por separado la recepción privada si está habilitada.
 
 [Panel del Worker](https://dash.cloudflare.com/3807084ce9844c9a23f0d96f810484b5/workers/services/view/typengo-status-clock/production) · [Histórico directo](https://typengo-status-clock.joseantonio-calvo88.workers.dev/status-history.json) · [GitHub Actions](https://github.com/joseantoniocalvo88/typengo-status/actions)
+
+## Evidencias de puesta en marcha — 24/11/2026
+
+The production Cloudflare deployment on 2026-11-24 enabled the Worker, D1 and 15-minute cron. Three consecutive direct observations at 20:45, 21:00 and 21:15 CET were recorded with four HTTP 200 results each; [verification run](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45472193899). [Fallback run](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45471378297) preserved the history. [Isolated notification test](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45459786945) reached the owner's inbox without collecting or deploying. This does not certify live incident alert delivery or continuous uptime. No new live acceptance was performed in the 2026-12-01 documentation review.

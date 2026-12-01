@@ -1,7 +1,11 @@
 # TypeNGo Status
 
-Independent public GitHub Pages host: https://status.typengo.com/ . This repository contains only the static status UI, HTTP probes and workflow; no CMS/customer data or credentials.
+Independent public status site: https://status.typengo.com/. TypeNGo CMS v1.0 launched on 2026-11-22; official CLI 0.1.1 was published on 2026-11-24. This repository monitors public HTTP availability only, never customer data or credentials.
 
-Run `node --test tests.mjs`. GitHub Actions now requests a dispatch every five minutes and skips duplicate samples newer than 12 minutes, targeting approximately 15-minute historical sampling. GitHub may still delay/skip cron events, so the page also checks CMS HTTP directly from each visitor's browser; this live result is clearly separate and never written to history. Private notification delivery has not been verified. Production release accepted on 2026-11-22; monitor target is https://typengo.com/api/health. The installer is pending and HTTP checks do not establish full functional availability.
+## Current architecture
 
-See OPERATIONS.md for probe boundaries, real historical persistence verification, incident/recovery rules and deployment procedure.
+Cloudflare Worker performs four HTTP GET probes every 15 minutes; D1 records actual observations. GitHub Pages serves the static UI and RSS; Actions synchronizes history and provides fallback when direct samples age. The visitor browser checks the CMS health endpoint every 60 seconds while visible, separately from historical measurements. Missing intervals remain unknown.
+
+The production Cloudflare deployment on 2026-11-24 enabled the Worker, D1 and 15-minute cron. Three consecutive direct observations at 20:45, 21:00 and 21:15 CET were recorded with four HTTP 200 results each; [verification run](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45472193899). [Fallback run](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45471378297) preserved the history. [Isolated notification test](https://github.com/joseantoniocalvo88/typengo-status/actions/runs/45459786945) reached the owner's inbox without collecting or deploying. This does not certify live incident alert delivery or continuous uptime. No new live acceptance was performed in the 2026-12-01 documentation review.
+
+HTTP availability is not proof of database persistence, authenticated access, SDK functionality or AI inference. Consult [OPERATIONS.md](OPERATIONS.md) and [Cloudflare setup](cloudflare/README.md). Run `node --test tests.mjs cloudflare/worker.test.mjs` locally. Documentation: https://typengo.com/docs#status.
